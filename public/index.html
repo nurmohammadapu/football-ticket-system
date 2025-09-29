@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Ticket System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-100 text-gray-800">
+    <header class="bg-gray-800 text-white p-4">
+        <nav>
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold"><a href="/" class="text-white no-underline">Football Tickets</a></h1>
+                <ul class="flex space-x-4">
+                    <li><a href="#home" class="text-white hover:text-gray-400">Home</a></li>
+                    <li><a href="#dashboard" class="text-white hover:text-gray-400">Dashboard</a></li>
+                    <li><a href="#tickets" class="text-white hover:text-gray-400">Tickets</a></li>
+                    <li><a href="#contact" class="text-white hover:text-gray-400">Contact</a></li>
+                    <li><a href="#login" class="text-white hover:text-gray-400">Login</a></li>
+                    <li><a href="#register" class="text-white hover:text-gray-400">Register</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto mt-8 p-4">
+        <section id="home" class="bg-white p-6 rounded-lg shadow-md mb-8 active">
+            <h2 class="text-3xl font-bold mb-4">Welcome to the Football Ticket System!</h2>
+            <p class="text-lg mb-4">Your one-stop shop for all football match tickets.</p>
+            <p class="text-lg">Please <a href="#login" class="text-blue-500 hover:underline">login</a> or <a href="#register" class="text-blue-500 hover:underline">register</a> to get started.</p>
+        </section>
+
+        <section id="login" class="bg-white p-6 rounded-lg shadow-md mb-8 hidden">
+            <h2 class="text-2xl font-bold mb-4">Login</h2>
+            <form id="login-form" class="space-y-4">
+                <div class="form-group">
+                    <label for="username" class="block text-sm font-medium text-gray-700">Username:</label>
+                    <input type="text" id="username" name="username" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password:</label>
+                    <input type="password" id="password" name="password" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Login</button>
+            </form>
+        </section>
+
+        <section id="register" class="bg-white p-6 rounded-lg shadow-md mb-8 hidden">
+            <h2 class="text-2xl font-bold mb-4">Register</h2>
+            <form id="register-form" class="space-y-4">
+                <div class="form-group">
+                    <label for="reg-username" class="block text-sm font-medium text-gray-700">Username:</label>
+                    <input type="text" id="reg-username" name="username" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email" class="block text-sm font-medium text-gray-700">Email:</label>
+                    <input type="email" id="reg-email" name="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password" class="block text-sm font-medium text-gray-700">Password:</label>
+                    <input type="password" id="reg-password" name="password" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">Register</button>
+            </form>
+        </section>
+
+        <section id="dashboard" class="bg-white p-6 rounded-lg shadow-md mb-8 hidden">
+            <h2 id="user-greeting" class="text-2xl font-bold mb-4">Welcome!</h2>
+            <h3 class="text-xl font-semibold mb-4">Upcoming Matches</h3>
+            <div id="upcoming-matches" class="space-y-4">
+                <!-- Upcoming matches will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="tickets" class="bg-white p-6 rounded-lg shadow-md mb-8 hidden">
+            <h2 class="text-2xl font-bold mb-4">Tickets</h2>
+            <div id="ticket-list" class="space-y-4">
+                <!-- Tickets will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="contact" class="bg-white p-6 rounded-lg shadow-md mb-8 hidden">
+            <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+            <form id="contact-form" class="space-y-4">
+                <div class="form-group">
+                    <label for="contact-name" class="block text-sm font-medium text-gray-700">Name:</label>
+                    <input type="text" id="contact-name" name="name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div class="form-group">
+                    <label for="contact-email" class="block text-sm font-medium text-gray-700">Email:</label>
+                    <input type="email" id="contact-email" name="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div class="form-group">
+                    <label for="contact-message" class="block text-sm font-medium text-gray-700">Message:</label>
+                    <textarea id="contact-message" name="message" rows="5" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-4 text-center fixed bottom-0 w-full">
+        <div class="container mx-auto">
+            <p>&copy; 2023 Football Ticket System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/tickets.js"></script>
+    <script src="/js/contact.js"></script>
+    <script>
+        console.log("index.html loaded");
+
+        const sections = document.querySelectorAll('main section');
+
+        function showSection(id) {
+            sections.forEach(section => {
+                if (section.id === id) {
+                    section.classList.add('active');
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.remove('active');
+                    section.classList.add('hidden');
+                }
+            });
+        }
+
+        window.showSection = showSection; // Make it globally accessible
+
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = e.target.getAttribute('href').substring(1);
+                showSection(targetId);
+            });
+        });
+
+        // Show home section by default or based on URL hash
+        const initialHash = window.location.hash.substring(1);
+        if (initialHash && document.getElementById(initialHash)) {
+            showSection(initialHash);
+        } else {
+            showSection('home');
+        }
+    </script>
+</body>
+</html>
